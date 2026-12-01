@@ -1,6 +1,6 @@
 {
-    "version_name": "1.0.2",
-    "min_required_build": 2,
+    "version_name": "1.0.0",
+    "min_required_build": 1,
     "latest_build": 1,
     "force_title": "Major Update Required",
     "force_message": "A new version of UDM is available with faster engine performance and important updates. Please update to continue.",
