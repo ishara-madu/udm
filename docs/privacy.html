@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark light">
+  <script>
+    (function () {
+      var theme = "dark";
+      try {
+        var saved = localStorage.getItem("udm_theme");
+        if (saved === "light" || saved === "dark") theme = saved;
+      } catch (e) {}
+      document.documentElement.setAttribute("data-theme", theme);
+      var meta = document.querySelector('meta[name="color-scheme"]');
+      if (meta) meta.setAttribute("content", theme);
+    })();
+  </script>
+  <title>Privacy Policy — UDM (Ultimate Download Manager) | PixelEye</title>
+  <meta name="description" content="Official Google Play Store Privacy Policy for UDM (Ultimate Download Manager, com.pixeleye.udm) published by PixelEye.">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body id="top">
+  <a class="skip-link visually-hidden" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="./index.html">
+        <svg class="brand-mark" viewBox="0 0 64 64" width="38" height="38" aria-hidden="true">
+          <rect x="2" y="2" width="60" height="60" rx="16" fill="#0D1B24" />
+          <circle cx="16" cy="12.5" r="2.75" fill="#F7A11A" />
+          <circle cx="48" cy="12.5" r="2.75" fill="#F7A11A" />
+          <path d="M16 21V35C16 43.837 23.163 51 32 51C40.837 51 48 43.837 48 35V21" fill="none" stroke="#2ED6B8" stroke-width="6" stroke-linecap="round" />
+          <path d="M32 14V37M23.5 29.5L32 38L40.5 29.5" fill="none" stroke="#FF6B3D" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="brand-wordmark">
+          <span class="brand-title">UDM</span>
+          <span class="brand-sub">by PixelEye</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <div id="primary-menu" class="nav-panel" hidden>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="./index.html#features">Features</a></li>
+            <li><a class="nav-link" href="./index.html#architecture">Architecture</a></li>
+            <li><a class="nav-link" href="./privacy.html" aria-current="page">Privacy</a></li>
+            <li><a class="nav-link" href="./terms.html">Terms</a></li>
+            <li><a class="nav-link" href="https://github.com/ishara-madu/udm" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li class="nav-cta-item">
+              <a class="btn btn-primary btn-sm" href="https://play.google.com/store/apps/details?id=com.pixeleye.udm" target="_blank" rel="noopener noreferrer">
+                Download App
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="header-controls">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch color theme">
+          <svg class="theme-icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="theme-icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
+          </svg>
+          <span class="theme-label-text">
+            <span class="label-to-light">Light</span>
+            <span class="label-to-dark">Dark</span>
+          </span>
+        </button>
+
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-menu" aria-label="Toggle navigation menu">
+          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+          <span>Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="legal-hero motif-band">
+      <svg class="motif motif-top-right" viewBox="0 0 240 240" aria-hidden="true">
+        <path d="M240 0H60C60 99.411 140.589 180 240 180V0Z" fill="#2ED6B8" />
+        <circle cx="80" cy="145" r="24" fill="#FF6B3D" />
+      </svg>
+
+      <div class="container motif-content">
+        <div class="legal-meta-row mono">
+          <span class="legal-meta-pill">Effective Date: December 1, 2026</span>
+          <span class="legal-meta-pill">App: UDM (com.pixeleye.udm)</span>
+          <span class="legal-meta-pill">Publisher: PixelEye</span>
+        </div>
+        <h1>Privacy <span class="accent-word">Policy</span></h1>
+        <p>
+          UDM (Ultimate Download Manager) is built around strict on-device execution. This policy explains clearly what stays on your phone, how Android permissions are used, and how optional network features behave.
+        </p>
+      </div>
+    </section>
+
+    <section class="legal-layout-section">
+      <div class="container">
+        <div class="legal-grid">
+          <aside class="legal-sidebar">
+            <h2 class="toc-heading mono">On This Page</h2>
+            <nav class="toc-nav" aria-label="Privacy Policy Table of Contents">
+              <ul class="toc-list">
+                <li><a class="toc-link" href="#overview">1. Overview &amp; Local-First</a></li>
+                <li><a class="toc-link" href="#local-data">2. Local On-Device Data</a></li>
+                <li><a class="toc-link" href="#permissions">3. Android Permissions</a></li>
+                <li><a class="toc-link" href="#network-services">4. Network &amp; Third Parties</a></li>
+                <li><a class="toc-link" href="#advertising">5. Advertising &amp; Future SDKs</a></li>
+                <li><a class="toc-link" href="#children">6. Children&rsquo;s Privacy</a></li>
+                <li><a class="toc-link" href="#retention">7. Retention &amp; Deletion</a></li>
+                <li><a class="toc-link" href="#contact">8. Changes &amp; Contact</a></li>
+              </ul>
+            </nav>
+          </aside>
+
+          <article class="legal-sheet">
+            <div class="legal-sheet-inner">
+              <section class="legal-section" id="overview" tabindex="-1">
+                <h2>1. Overview &amp; Local-First Commitment</h2>
+                <p>
+                  This Privacy Policy describes how <strong>PixelEye</strong> handles information in connection with the <strong>UDM (Ultimate Download Manager)</strong> Android application (package identifier: <code>com.pixeleye.udm</code>).
+                </p>
+                <div class="legal-callout">
+                  <p>
+                    <strong>Zero Backend Data Collection:</strong> UDM operates locally on your Android device. PixelEye does <strong>not</strong> operate backend servers to collect, store, track, sell, or inspect your downloaded files, download URLs, browsing history, or personal identity data.
+                  </p>
+                </div>
+                <p>
+                  All download scheduling, multi-thread segment management, dual-network socket binding, and storage writes occur directly inside the application runtime on your device.
+                </p>
+              </section>
+
+              <section class="legal-section" id="local-data" tabindex="-1">
+                <h2>2. Data Stored Locally on Your Device</h2>
+                <p>
+                  To function as a reliable download manager with pause, resume, and built-in browser features, UDM stores operational records strictly inside private application storage on your device:
+                </p>
+                <ul>
+                  <li><strong>Download Queue &amp; History (SQLite):</strong> File names, user-entered or detected source URLs, destination URIs, file sizes, transfer timestamps, and completion states.</li>
+                  <li><strong>Segment Offsets:</strong> Byte-range checkpoints used by the Rust engine to resume interrupted transfers and coordinate dynamic work-stealing without re-downloading completed bytes.</li>
+                  <li><strong>App Preferences:</strong> User-configured settings such as thread limits, theme mode, Smart Guards (Wi-Fi Only, Charging Guard), queue schedules, and optional DNS-over-HTTPS preference.</li>
+                  <li><strong>Temporary WebView Session Data:</strong> When you use UDM&rsquo;s built-in browser or media sniffer, standard HTTP cookies, referrer strings, and user-agent headers are stored locally by the Android WebView and forwarded only to the destination server you chose to download from.</li>
+                </ul>
+                <p>
+                  None of this locally stored data is uploaded to PixelEye. You can inspect, clear, or remove these records at any time from within UDM or Android System Settings.
+                </p>
+              </section>
+
+              <section class="legal-section" id="permissions" tabindex="-1">
+                <h2>3. Android Permissions Explained Clearly</h2>
+                <p>
+                  UDM requests only the Android permissions necessary to execute downloads, maintain background reliability, and save files where you choose.
+                </p>
+
+                <div tabindex="0" role="region" aria-labelledby="permissions-caption" class="table-wrapper">
+                  <table class="permissions-table">
+                    <caption id="permissions-caption">Android permissions declared or requested by UDM (com.pixeleye.udm)</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Permission</th>
+                        <th scope="col">Purpose &amp; On-Device Scope</th>
+                        <th scope="col">Trigger</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">INTERNET</th>
+                        <td data-label="Purpose & Scope">Establishes direct HTTP/HTTPS/QUIC connections to the download servers and websites you request, plus anonymous update manifest checks.</td>
+                        <td data-label="Trigger">Standard install-time</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">ACCESS_NETWORK_STATE</th>
+                        <td data-label="Purpose & Scope">Detects whether the device is connected via Wi-Fi, Cellular, or offline so Smart Guards (such as Wi-Fi Only mode) and auto-resume operate accurately.</td>
+                        <td data-label="Trigger">Standard install-time</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">CHANGE_NETWORK_STATE</th>
+                        <td data-label="Purpose & Scope">Requests simultaneous Wi-Fi and Cellular network interfaces exclusively when you enable optional <strong>Turbo Boost</strong> dual-network bonding.</td>
+                        <td data-label="Trigger">User-enabled Turbo Boost</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">FOREGROUND_SERVICE<br>&amp; FOREGROUND_SERVICE_DATA_SYNC</th>
+                        <td data-label="Purpose & Scope">Allows active transfers to continue reliably when the app is minimized or the screen turns off, as required by Android foreground service rules.</td>
+                        <td data-label="Trigger">Active downloads</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">WAKE_LOCK</th>
+                        <td data-label="Purpose & Scope">Prevents CPU sleep from interrupting active multi-thread socket transfers mid-download. Released automatically when queues pause or finish.</td>
+                        <td data-label="Trigger">Active downloads</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">POST_NOTIFICATIONS</th>
+                        <td data-label="Purpose & Scope">Displays real-time download progress, speed telemetry, completion alerts, and Pause/Resume notification actions.</td>
+                        <td data-label="Trigger">Runtime prompt (Android 13+)</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Storage / Scoped Storage / SAF</th>
+                        <td data-label="Purpose & Scope">Writes downloaded bytes directly to your chosen folder (e.g., Downloads or user-picked Storage Access Framework directory) using positional I/O. UDM does not scan unrelated personal files.</td>
+                        <td data-label="Trigger">Directory picker / OS version</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Clipboard Access (Optional)</th>
+                        <td data-label="Purpose & Scope">Inspects clipboard text locally for valid HTTP/HTTPS URLs only when you explicitly turn on Smart Clipboard Link Detection. Never transmitted off-device.</td>
+                        <td data-label="Trigger">Opt-in setting only</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+
+              <section class="legal-section" id="network-services" tabindex="-1">
+                <h2>4. Optional Network Services &amp; Third-Party Requests</h2>
+                <p>
+                  While PixelEye collects no user data, UDM interacts with external endpoints strictly to fulfill user-initiated downloads or optional app settings:
+                </p>
+                <ul>
+                  <li><strong>User-Requested Servers &amp; Websites:</strong> Whenever you start a download, add mirror URLs, or browse pages in the built-in browser, your device connects directly to those third-party servers. Those servers receive standard network metadata (such as your IP address, requested URL, and HTTP headers) governed by their respective operators&rsquo; privacy policies.</li>
+                  <li><strong>Optional DNS-over-HTTPS (DoH):</strong> By default, UDM uses your device&rsquo;s system DNS resolver. Only if you explicitly enable DoH in UDM Settings will domain lookups be routed through your selected resolver—<strong>Cloudflare (<code>1.1.1.1</code>)</strong> or <strong>Google Public DNS (<code>8.8.8.8</code>)</strong>—subject to that provider&rsquo;s published privacy policy.</li>
+                  <li><strong>Anonymous Version &amp; Update Checks:</strong> To notify you of critical fixes or new releases, UDM fetches the static manifest at <code>https://ishara-madu.github.io/udm/version.json</code> (hosted on GitHub Pages) and interfaces with the <strong>Google Play In-App Updates API</strong>. This manifest check is a passive read-only GET request and transmits no personal data, download logs, or tracking tokens.</li>
+                </ul>
+              </section>
+
+              <section class="legal-section" id="advertising" tabindex="-1">
+                <h2>5. Advertising &amp; Future Monetization Notice</h2>
+                <p>
+                  <strong>Current Release:</strong> The current release of UDM contains <strong>no third-party advertisements</strong> and integrates no behavioral ad-tracking SDKs.
+                </p>
+                <p>
+                  <strong>Potential Future Releases:</strong> To support ongoing open-source maintenance and development, future releases of UDM may introduce privacy-compliant third-party advertising networks (such as <strong>Google AdMob</strong>).
+                </p>
+                <p>
+                  Before enabling any advertising SDK in a future update, PixelEye commits to:
+                </p>
+                <ul>
+                  <li>Updating this Privacy Policy in full to identify the advertising partner(s) and data categories processed.</li>
+                  <li>Updating the Google Play Console <strong>Data Safety</strong> section prior to publishing the updated app build.</li>
+                  <li>Providing all required regional privacy and consent controls (such as EEA/UK consent prompts and personalized-ad opt-outs) inside the app before any ad SDK initializes.</li>
+                </ul>
+              </section>
+
+              <section class="legal-section" id="children" tabindex="-1">
+                <h2>6. Children&rsquo;s Privacy</h2>
+                <p>
+                  UDM is a general-audience network and file utility tool not directed toward children under 13 (or the equivalent minimum age in your jurisdiction). Because PixelEye does not operate user accounts or collect personal data from app users, we do not knowingly collect personal information from children.
+                </p>
+              </section>
+
+              <section class="legal-section" id="retention" tabindex="-1">
+                <h2>7. Data Retention, Deletion &amp; User Control</h2>
+                <p>
+                  Because all operational records stay on your device, you retain complete control over retention and deletion:
+                </p>
+                <ul>
+                  <li><strong>Individual Tasks:</strong> Remove any queued or completed download entry (with or without deleting the downloaded file from storage) directly from UDM&rsquo;s list.</li>
+                  <li><strong>Browser &amp; History Wipe:</strong> Clear built-in browser cookies, cache, and download history anytime inside UDM Settings.</li>
+                  <li><strong>Complete Removal:</strong> Clearing app storage in Android System Settings or uninstalling UDM permanently erases the local SQLite database, segment state, and app preferences from your device.</li>
+                </ul>
+              </section>
+
+              <section class="legal-section" id="contact" tabindex="-1">
+                <h2>8. Changes to This Policy &amp; Contact Us</h2>
+                <p>
+                  We may update this Privacy Policy periodically as UDM evolves or legal requirements change. Any updates will be published at this URL (<code>https://ishara-madu.github.io/udm/privacy.html</code>) with a revised Effective Date at the top of the page.
+                </p>
+                <p>
+                  If you have questions, privacy requests, or security concerns regarding UDM (<code>com.pixeleye.udm</code>), please contact PixelEye:
+                </p>
+                <ul>
+                  <!-- Support Email Placeholder: replace support@pixeleye.dev with final support email -->
+                  <li><strong>Support Email:</strong> <a href="mailto:support@pixeleye.dev">support@pixeleye.dev</a></li>
+                  <li><strong>GitHub Issues:</strong> <a href="https://github.com/ishara-madu/udm/issues" target="_blank" rel="noopener noreferrer">https://github.com/ishara-madu/udm/issues</a></li>
+                </ul>
+              </section>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand-link" href="./index.html">
+            <svg class="brand-mark" viewBox="0 0 64 64" width="36" height="36" aria-hidden="true">
+              <rect x="2" y="2" width="60" height="60" rx="16" fill="#0D1B24" />
+              <circle cx="16" cy="12.5" r="2.75" fill="#F7A11A" />
+              <circle cx="48" cy="12.5" r="2.75" fill="#F7A11A" />
+              <path d="M16 21V35C16 43.837 23.163 51 32 51C40.837 51 48 43.837 48 35V21" fill="none" stroke="#2ED6B8" stroke-width="6" stroke-linecap="round" />
+              <path d="M32 14V37M23.5 29.5L32 38L40.5 29.5" fill="none" stroke="#FF6B3D" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span class="brand-wordmark">
+              <span class="brand-title">UDM</span>
+              <span class="brand-sub">Ultimate Download Manager</span>
+            </span>
+          </a>
+          <p>
+            Minimalist, open-source Android download accelerator engineered by PixelEye with a native Rust core.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Navigation</h2>
+          <ul class="footer-links">
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./index.html#features">Speed Architecture</a></li>
+            <li><a href="./index.html#architecture">On-Device Privacy</a></li>
+            <li><a href="./index.html#faq">FAQ</a></li>
+            <li><a href="https://play.google.com/store/apps/details?id=com.pixeleye.udm" target="_blank" rel="noopener noreferrer">Google Play</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Legal &amp; Source</h2>
+          <ul class="footer-links">
+            <li><a href="./privacy.html">Privacy Policy</a></li>
+            <li><a href="./terms.html">Terms &amp; Conditions</a></li>
+            <li><a href="https://github.com/ishara-madu/udm" target="_blank" rel="noopener noreferrer">GitHub Repo</a></li>
+            <li><a href="./version.json">Update Manifest</a></li>
+            <!-- Support Email Placeholder: replace support@pixeleye.dev with final support email -->
+            <li><a href="mailto:support@pixeleye.dev">support@pixeleye.dev</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 PixelEye. Package <code class="mono">com.pixeleye.udm</code>.</span>
+        <!-- Support Email Placeholder: replace support@pixeleye.dev with final support email -->
+        <span>Support: <a href="mailto:support@pixeleye.dev">support@pixeleye.dev</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/js/main.js" defer></script>
+</body>
+</html>

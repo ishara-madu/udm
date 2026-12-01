@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark light">
+  <script>
+    (function () {
+      var theme = "dark";
+      try {
+        var saved = localStorage.getItem("udm_theme");
+        if (saved === "light" || saved === "dark") theme = saved;
+      } catch (e) {}
+      document.documentElement.setAttribute("data-theme", theme);
+      var meta = document.querySelector('meta[name="color-scheme"]');
+      if (meta) meta.setAttribute("content", theme);
+    })();
+  </script>
+  <title>UDM — Ultimate Download Manager for Android | PixelEye</title>
+  <meta name="description" content="UDM (Ultimate Download Manager) is an open-source, minimalist Android download manager powered by a native Rust core, dynamic work-stealing, dual-network bonding, and zero-merge direct disk writes.">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body id="top">
+  <a class="skip-link visually-hidden" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="./index.html">
+        <svg class="brand-mark" viewBox="0 0 64 64" width="38" height="38" aria-hidden="true">
+          <rect x="2" y="2" width="60" height="60" rx="16" fill="#0D1B24" />
+          <circle cx="16" cy="12.5" r="2.75" fill="#F7A11A" />
+          <circle cx="48" cy="12.5" r="2.75" fill="#F7A11A" />
+          <path d="M16 21V35C16 43.837 23.163 51 32 51C40.837 51 48 43.837 48 35V21" fill="none" stroke="#2ED6B8" stroke-width="6" stroke-linecap="round" />
+          <path d="M32 14V37M23.5 29.5L32 38L40.5 29.5" fill="none" stroke="#FF6B3D" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="brand-wordmark">
+          <span class="brand-title">UDM</span>
+          <span class="brand-sub">by PixelEye</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <div id="primary-menu" class="nav-panel" hidden>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="#features">Features</a></li>
+            <li><a class="nav-link" href="#architecture">Architecture</a></li>
+            <li><a class="nav-link" href="./privacy.html">Privacy</a></li>
+            <li><a class="nav-link" href="./terms.html">Terms</a></li>
+            <li><a class="nav-link" href="https://github.com/ishara-madu/udm" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li class="nav-cta-item">
+              <a class="btn btn-primary btn-sm" href="https://play.google.com/store/apps/details?id=com.pixeleye.udm" target="_blank" rel="noopener noreferrer">
+                Download App
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="header-controls">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch color theme">
+          <svg class="theme-icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="theme-icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
+          </svg>
+          <span class="theme-label-text">
+            <span class="label-to-light">Light</span>
+            <span class="label-to-dark">Dark</span>
+          </span>
+        </button>
+
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-menu" aria-label="Toggle navigation menu">
+          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+          <span>Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section (Split 2-Column Web Layout) -->
+    <section class="hero-section motif-band">
+      <svg class="motif motif-top-right" viewBox="0 0 280 280" aria-hidden="true">
+        <path d="M280 0H80C80 110.457 169.543 200 280 200V0Z" fill="#2ED6B8" />
+        <circle cx="96" cy="184" r="32" fill="#FF6B3D" />
+        <circle cx="44" cy="96" r="10" fill="#F7A11A" />
+        <circle cx="44" cy="132" r="10" fill="#F7A11A" />
+        <circle cx="80" cy="96" r="10" fill="#F7A11A" />
+      </svg>
+      <svg class="motif motif-bottom-left" viewBox="0 0 240 240" aria-hidden="true">
+        <path d="M0 240V60C99.411 60 180 140.589 180 240H0Z" fill="#FF6B3D" />
+        <path d="M130 60C180 60 220 100 220 150C170 150 130 110 130 60Z" fill="#2ED6B8" />
+      </svg>
+
+      <div class="container motif-content">
+        <div class="hero-grid">
+          <div>
+            <div class="version-pill mono" id="version-badge">
+              <span class="version-dot" aria-hidden="true"></span>
+              <span id="version-badge-text">v1.0.0 &bull; BUILD #1 &bull; RUST CORE</span>
+            </div>
+
+            <h1 class="hero-headline">
+              Downloads at <span class="accent-word">Full Line Speed.</span>
+            </h1>
+
+            <p class="hero-subtitle">
+              UDM (Ultimate Download Manager) is an open-source, minimalist Android download manager built by PixelEye. Powered by a native Rust engine, dynamic work-stealing, dual-network bonding, and zero-merge direct storage writes.
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.pixeleye.udm" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.34V3.154c0-.517.224-.998.61-1.34ZM15.207 13.414l2.927 2.927-10.97 6.269 8.043-9.196ZM19.44 10.618c.83.474.83 1.29 0 1.764l-1.91 1.092-3.237-3.237 3.237-3.237 1.91 1.092-.001 2.526ZM7.164 1.39l10.97 6.269-2.927 2.927L7.164 1.39Z" />
+                </svg>
+                <span>Get it on Google Play</span>
+              </a>
+              <a class="btn btn-secondary" href="https://github.com/ishara-madu/udm" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+                </svg>
+                <span>View Source on GitHub</span>
+              </a>
+            </div>
+
+            <ul class="hero-highlights">
+              <li><span class="hl-mark" aria-hidden="true"></span><span>100% On-Device Rust Engine</span></li>
+              <li><span class="hl-mark" aria-hidden="true"></span><span>Zero Chunk Merge Wait</span></li>
+              <li><span class="hl-mark" aria-hidden="true"></span><span>Open Source • com.pixeleye.udm</span></li>
+            </ul>
+          </div>
+
+          <!-- Stylized Flat UDM Interface Showcase -->
+          <aside class="showcase-frame" id="showcase-frame" aria-label="Stylized preview of the UDM Android interface">
+            <div class="showcase-topbar">
+              <div class="showcase-title-group">
+                <span class="showcase-dot-cluster" aria-hidden="true">
+                  <span class="showcase-dot coral"></span>
+                  <span class="showcase-dot mint"></span>
+                  <span class="showcase-dot amber"></span>
+                </span>
+                <span class="showcase-engine-tag mono">UDM TELEMETRY</span>
+              </div>
+              <button type="button" class="showcase-pause-btn" id="showcase-toggle">
+                <span id="showcase-toggle-text">Pause preview</span>
+              </button>
+            </div>
+
+            <div class="telemetry-card">
+              <div class="telemetry-top">
+                <span class="telemetry-badge mono">
+                  <span class="pulse-dot" aria-hidden="true"></span>
+                  <span>TURBO: Wi-Fi + 4G</span>
+                </span>
+                <span class="telemetry-eta mono">ETA 00:42</span>
+              </div>
+              <div class="telemetry-speed-row">
+                <div class="telemetry-speed mono">&darr; 22.8 MB/s</div>
+                <div class="telemetry-split mono">
+                  <span class="split-chip">Wi-Fi 14.2</span>
+                  <span class="split-chip">4G 8.6</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="task-card">
+              <div class="task-row">
+                <div class="file-squircle mint mono" aria-hidden="true">ISO</div>
+                <div class="task-meta">
+                  <div class="task-name">ubuntu-26.04-desktop-arm64.iso</div>
+                  <div class="task-sub mono">1.84 GB / 2.40 GB &bull; pwrite64 direct</div>
+                </div>
+                <div class="task-pct mono">76.6%</div>
+              </div>
+
+              <div class="progress-track" aria-hidden="true">
+                <div class="progress-fill"></div>
+              </div>
+
+              <div class="thread-header">
+                <span>Dynamic Work-Stealing Segments</span>
+                <span class="mono">8 Active Threads</span>
+              </div>
+
+              <div class="thread-grid mono" aria-label="Multi-thread download segments T1 through T8">
+                <div class="thread-capsule"><span>T1</span><span class="thread-bar"></span></div>
+                <div class="thread-capsule"><span>T2</span><span class="thread-bar"></span></div>
+                <div class="thread-capsule steal"><span>T3</span><span class="thread-bar"></span></div>
+                <div class="thread-capsule"><span>T4</span><span class="thread-bar"></span></div>
+                <div class="thread-capsule turbo"><span>T5</span><span class="thread-bar"></span></div>
+                <div class="thread-capsule"><span>T6</span><span class="thread-bar"></span></div>
+                <div class="thread-capsule steal"><span>T7</span><span class="thread-bar"></span></div>
+                <div class="thread-capsule turbo"><span>T8</span><span class="thread-bar"></span></div>
+              </div>
+            </div>
+
+            <div class="queue-list">
+              <div class="queue-item">
+                <div class="file-squircle coral" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="6 4 20 12 6 20 6 4" />
+                  </svg>
+                </div>
+                <div class="task-meta">
+                  <div class="task-name">4k-hdr-demo-master.mp4</div>
+                  <div class="task-sub mono">642 MB &bull; HTTP/3 QUIC</div>
+                </div>
+                <span class="queue-status mono">100%</span>
+              </div>
+
+              <div class="queue-item">
+                <div class="file-squircle amber" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+                    <path d="M12 22V12M12 12l8.5-5M12 12L3.5 7" />
+                  </svg>
+                </div>
+                <div class="task-meta">
+                  <div class="task-name">udm-v1.0.0-release.apk</div>
+                  <div class="task-sub mono">18.4 MB &bull; SHA-256 Verified</div>
+                </div>
+                <span class="queue-status mono">Ready</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Speed Architecture (8-Card Color-Blocked Bento Grid) -->
+    <section class="band-section motif-band" id="features" tabindex="-1">
+      <svg class="motif motif-top-right" viewBox="0 0 240 240" aria-hidden="true">
+        <rect x="120" y="0" width="120" height="120" rx="28" fill="#F7A11A" />
+        <circle cx="80" cy="80" r="36" fill="#2ED6B8" />
+      </svg>
+
+      <div class="container motif-content">
+        <header class="section-header">
+          <div class="eyebrow mono">CORE SPEED ARCHITECTURE</div>
+          <h2 class="section-title">
+            Every Byte Scheduled for <span class="coral-word">Peak Throughput.</span>
+          </h2>
+          <p class="section-lead">
+            UDM replaces sluggish Java stream loops and temporary chunk merging with a systems-level Rust pipeline tuned for mobile radios and flash storage.
+          </p>
+        </header>
+
+        <div class="bento-grid">
+          <article class="bento-card is-accent-block bento-span-7">
+            <div class="bento-card-top">
+              <div class="bento-icon mint" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="4" width="16" height="16" rx="4" />
+                  <path d="M9 9h6v6H9zM9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3" />
+                </svg>
+              </div>
+              <span class="bento-tag mono">TOKIO &bull; RUSTLS</span>
+            </div>
+            <div>
+              <h3>Native Rust Core</h3>
+              <p>
+                Built on asynchronous <code>tokio</code> I/O and memory-safe <code>rustls</code> TLS handshakes with zero garbage-collection pauses, hardware-accelerated cryptography, and an ultra-low RAM footprint even under heavy multi-queue load.
+              </p>
+            </div>
+          </article>
+
+          <article class="bento-card bento-span-5">
+            <div class="bento-card-top">
+              <div class="bento-icon coral" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
+                </svg>
+              </div>
+              <span class="bento-tag mono">LOCK-FREE BISECT</span>
+            </div>
+            <div>
+              <h3>Dynamic Work-Stealing</h3>
+              <p>
+                Finished worker threads never sit idle waiting on a lagging socket. They automatically bisect slow active segments so every connection stays saturated until 99.9%.
+              </p>
+            </div>
+          </article>
+
+          <article class="bento-card bento-span-4">
+            <div class="bento-card-top">
+              <div class="bento-icon amber" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="12" cy="5" rx="8" ry="3" />
+                  <path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3" />
+                </svg>
+              </div>
+              <span class="bento-tag mono">POSIX PWRITE64</span>
+            </div>
+            <div>
+              <h3>Zero-Merge Direct Disk I/O</h3>
+              <p>
+                Pre-allocated storage and direct positional <code>pwrite64</code> offset writes eliminate temporary <code>.tmp</code> chunk files and remove the 100% post-download merge wait.
+              </p>
+            </div>
+          </article>
+
+          <article class="bento-card is-accent-block bento-span-8">
+            <div class="bento-card-top">
+              <div class="bento-icon coral" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8Z" />
+                </svg>
+              </div>
+              <span class="bento-tag mono">WI-FI + 4G/5G BONDING</span>
+            </div>
+            <div>
+              <h3>Turbo Boost Dual-Network Bonding</h3>
+              <p>
+                Bind sockets simultaneously across both Android Wi-Fi and Cellular interfaces when enabled. UDM schedules byte ranges across both networks in parallel to push past single-link ISP or router speed ceilings.
+              </p>
+            </div>
+          </article>
+
+          <article class="bento-card bento-span-4">
+            <div class="bento-card-top">
+              <div class="bento-icon mint" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M3 12h18M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18" />
+                </svg>
+              </div>
+              <span class="bento-tag mono">QUIC + DOH</span>
+            </div>
+            <div>
+              <h3>HTTP/3 (QUIC) &amp; Fast DoH DNS</h3>
+              <p>
+                Packet-loss resilient QUIC transfers paired with optional Cloudflare <code>1.1.1.1</code> or Google <code>8.8.8.8</code> DNS-over-HTTPS and Happy Eyeballs v2 dual-stack routing.
+              </p>
+            </div>
+          </article>
+
+          <article class="bento-card bento-span-4">
+            <div class="bento-card-top">
+              <div class="bento-icon elevated" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="16" rx="3" />
+                  <path d="M3 9h18M8 14h8" />
+                </svg>
+              </div>
+              <span class="bento-tag mono">WEBVIEW HOOK</span>
+            </div>
+            <div>
+              <h3>Built-in Browser &amp; Media Sniffer</h3>
+              <p>
+                Smart resource detection captures direct files and streams cleanly, forwarding session cookies, referrers, and user-agent headers straight into the local Rust engine.
+              </p>
+            </div>
+          </article>
+
+          <article class="bento-card bento-span-4">
+            <div class="bento-card-top">
+              <div class="bento-icon amber" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 17l5-5 4 4 9-10" />
+                  <path d="M16 6h5v5" />
+                </svg>
+              </div>
+              <span class="bento-tag mono">EMA TELEMETRY</span>
+            </div>
+            <div>
+              <h3>Multi-Mirror &amp; Stabilized ETA</h3>
+              <p>
+                Attach multiple mirror URLs to aggregate speed across hosts, while exponentially smoothed throughput sampling delivers calm, accurate remaining-time estimates.
+              </p>
+            </div>
+          </article>
+
+          <article class="bento-card is-horizontal bento-span-12">
+            <div>
+              <div class="bento-card-top">
+                <div class="bento-icon mint" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                </div>
+                <span class="bento-tag mono">ANDROID FGS</span>
+              </div>
+              <h3>Smart Guards &amp; Reliable Background Service</h3>
+              <p>
+                Configure policy guards so large queues pause automatically on metered networks or low battery, with native Android foreground notifications and action controls.
+              </p>
+            </div>
+            <ul class="guard-pills" aria-label="Included smart guard controls">
+              <li class="guard-pill">Wi-Fi Only Mode</li>
+              <li class="guard-pill">Battery &amp; Charging Guard</li>
+              <li class="guard-pill">Queue Scheduler</li>
+              <li class="guard-pill">Live Notification Controls</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy & Open-Source Highlight Band -->
+    <section class="canvas-section" id="architecture" tabindex="-1">
+      <div class="container">
+        <div class="highlight-banner motif-band">
+          <svg class="motif motif-bottom-left" viewBox="0 0 220 220" aria-hidden="true">
+            <circle cx="0" cy="220" r="160" fill="#0D1B24" />
+          </svg>
+
+          <div class="motif-content">
+            <span class="banner-kicker mono">100% ON-DEVICE &bull; ZERO TRACKING SERVERS</span>
+            <h2>Transparent Architecture. Zero Hidden Cloud Logging.</h2>
+            <p>
+              UDM executes every network handshake, segment split, and storage write locally on your Android device. PixelEye operates no telemetry backends to collect your downloaded files, URLs, or browsing history, and the full source code is open for audit on GitHub.
+            </p>
+          </div>
+
+          <div class="banner-actions motif-content">
+            <a class="banner-link-pill" href="./privacy.html">Read Privacy Policy</a>
+            <a class="banner-link-pill outline" href="./terms.html">Terms &amp; Conditions</a>
+            <a class="banner-link-pill outline" href="https://github.com/ishara-madu/udm" target="_blank" rel="noopener noreferrer">Audit Source on GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive FAQ Section (Accessible Button + hidden="until-found") -->
+    <section class="band-section" id="faq" tabindex="-1">
+      <div class="container">
+        <header class="section-header">
+          <div class="eyebrow mono">FREQUENTLY ASKED QUESTIONS</div>
+          <h2 class="section-title">
+            Clear Answers on <span class="accent-word">Speed, Storage &amp; Privacy.</span>
+          </h2>
+          <p class="section-lead">
+            Everything you need to know about UDM&rsquo;s dual-network engine, local data footprint, and release channels.
+          </p>
+        </header>
+
+        <div class="faq-list" data-accordion-group>
+          <article class="faq-item">
+            <h3 class="faq-heading">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a1">
+                <span class="faq-chevron" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </span>
+                <span>How does Turbo Boost (Wi-Fi + 4G/5G Bonding) increase download speed?</span>
+              </button>
+            </h3>
+            <div id="faq-a1" class="faq-panel" hidden="until-found">
+              <p>
+                When Turbo Boost is enabled by the user, UDM requests simultaneous network handles from Android for both Wi-Fi and Cellular (4G/5G) using <code>CHANGE_NETWORK_STATE</code>. The Rust engine binds parallel HTTP range workers across both interfaces at once, aggregating their bandwidth into a single file. Because cellular data is used alongside Wi-Fi, carrier data charges may apply depending on your mobile plan.
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <h3 class="faq-heading">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a2">
+                <span class="faq-chevron" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </span>
+                <span>Why is Zero-Merge Direct I/O (<code>pwrite64</code>) faster at 100%?</span>
+              </button>
+            </h3>
+            <div id="faq-a2" class="faq-panel" hidden="until-found">
+              <p>
+                Conventional downloaders write separate temporary chunk files (<code>.part</code> or <code>.tmp</code>) and then copy gigabytes of data sequentially to merge them once downloading finishes. UDM pre-allocates the destination file and writes each incoming segment straight to its exact byte offset via positional <code>pwrite64</code> system calls—so your file is ready the instant the final byte arrives.
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <h3 class="faq-heading">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a3">
+                <span class="faq-chevron" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </span>
+                <span>Does UDM collect my URLs, downloaded files, or browsing history?</span>
+              </button>
+            </h3>
+            <div id="faq-a3" class="faq-panel" hidden="until-found">
+              <p>
+                No. PixelEye does not operate analytics or logging servers for UDM. Download queues, segment offsets, preferences, and temporary WebView session cookies stay strictly inside local storage on your device and can be cleared at any time from Settings or by uninstalling the app. See our <a href="./privacy.html">Privacy Policy</a> for full details.
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <h3 class="faq-heading">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a4">
+                <span class="faq-chevron" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </span>
+                <span>Which Android versions and storage methods are supported?</span>
+              </button>
+            </h3>
+            <div id="faq-a4" class="faq-panel" hidden="until-found">
+              <p>
+                UDM is engineered for modern Android devices using Android Scoped Storage and Storage Access Framework (SAF) APIs alongside foreground data-sync services (<code>FOREGROUND_SERVICE_DATA_SYNC</code>), ensuring reliable background transfers without root access.
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <h3 class="faq-heading">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a5">
+                <span class="faq-chevron" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </span>
+                <span>How do app updates and version checks work?</span>
+              </button>
+            </h3>
+            <div id="faq-a5" class="faq-panel" hidden="until-found">
+              <p>
+                UDM checks for new releases using Google Play In-App Updates and our public static <a href="./version.json">version manifest</a> hosted on GitHub Pages. No personal identifiers or device tracking tokens are sent during version checks.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand-link" href="./index.html">
+            <svg class="brand-mark" viewBox="0 0 64 64" width="36" height="36" aria-hidden="true">
+              <rect x="2" y="2" width="60" height="60" rx="16" fill="#0D1B24" />
+              <circle cx="16" cy="12.5" r="2.75" fill="#F7A11A" />
+              <circle cx="48" cy="12.5" r="2.75" fill="#F7A11A" />
+              <path d="M16 21V35C16 43.837 23.163 51 32 51C40.837 51 48 43.837 48 35V21" fill="none" stroke="#2ED6B8" stroke-width="6" stroke-linecap="round" />
+              <path d="M32 14V37M23.5 29.5L32 38L40.5 29.5" fill="none" stroke="#FF6B3D" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span class="brand-wordmark">
+              <span class="brand-title">UDM</span>
+              <span class="brand-sub">Ultimate Download Manager</span>
+            </span>
+          </a>
+          <p>
+            Minimalist, open-source Android download accelerator engineered by PixelEye with a native Rust core.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Navigation</h2>
+          <ul class="footer-links">
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="#features">Speed Architecture</a></li>
+            <li><a href="#architecture">On-Device Privacy</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="https://play.google.com/store/apps/details?id=com.pixeleye.udm" target="_blank" rel="noopener noreferrer">Google Play</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Legal &amp; Source</h2>
+          <ul class="footer-links">
+            <li><a href="./privacy.html">Privacy Policy</a></li>
+            <li><a href="./terms.html">Terms &amp; Conditions</a></li>
+            <li><a href="https://github.com/ishara-madu/udm" target="_blank" rel="noopener noreferrer">GitHub Repo</a></li>
+            <li><a href="./version.json">Update Manifest</a></li>
+            <!-- Support Email Placeholder: replace support@pixeleye.dev with final support email -->
+            <li><a href="mailto:support@pixeleye.dev">support@pixeleye.dev</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 PixelEye. Package <code class="mono">com.pixeleye.udm</code>.</span>
+        <!-- Support Email Placeholder: replace support@pixeleye.dev with final support email -->
+        <span>Support: <a href="mailto:support@pixeleye.dev">support@pixeleye.dev</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/js/main.js" defer></script>
+</body>
+</html>

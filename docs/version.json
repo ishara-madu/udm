@@ -1,0 +1,9 @@
+{
+  "version_name": "1.0.0",
+  "min_required_build": 1,
+  "latest_build": 1,
+  "force_title": "Major Update Required",
+  "force_message": "A new version of UDM is available with faster engine performance and important updates. Please update to continue.",
+  "flexible_message": "A new UDM update is ready to install.",
+  "play_store_url": "https://play.google.com/store/apps/details?id=com.pixeleye.udm"
+}
